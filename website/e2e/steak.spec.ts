@@ -5,6 +5,7 @@ test("renders every section with working images and local links", async ({ page,
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Proofs of Steak");
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://steak.network/");
   await expect(page.locator("section")).toHaveCount(8);
+  await expect(page.getByText("This is a joke project from 2017, kept alive for posterity.")).toBeInViewport();
 
   const urls = await page.evaluate(() => [
     "/images/hero.jpg",

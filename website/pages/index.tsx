@@ -91,6 +91,10 @@ export default function Home() {
 
   return (
     <>
+      <aside className="bg-steak px-4 py-2 text-center text-sm">
+        This is a joke project from 2017, kept alive for posterity.
+      </aside>
+
       <header className="relative flex h-[80vh] min-h-[500px] items-center bg-cream bg-[url(/images/hero.jpg)] bg-cover bg-center bg-blend-multiply [text-shadow:#4d4717_0_0_0.2em]">
         <Particles />
         <nav className="absolute inset-x-0 top-0 mx-auto hidden max-w-[1200px] flex-wrap sm:flex">
