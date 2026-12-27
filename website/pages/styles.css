@@ -1,0 +1,91 @@
+@import "tailwindcss";
+@import "@fontsource-variable/cabin";
+@import "../src/easter-egg.css";
+
+@theme {
+  --color-steak: #ab544b;
+  --color-cream: #f4f1de;
+  --font-sans: "Helvetica Neue", Helvetica, Roboto, Arial, sans-serif;
+  --font-display: "Cabin Variable", "Helvetica Neue", Helvetica, sans-serif;
+  --font-mono: Consolas, "Liberation Mono", Courier, monospace;
+}
+
+@layer base {
+  body {
+    @apply bg-cream text-cream antialiased;
+  }
+  h1, h2, h3, h4, h5, a {
+    @apply font-display font-bold;
+  }
+  h3, h4, h5 {
+    @apply mb-2 leading-[1.4];
+  }
+  h3 {
+    @apply text-[1.1875rem] sm:text-[1.9375rem];
+  }
+  h4 {
+    @apply text-lg sm:text-[1.5625rem];
+  }
+  h5 {
+    @apply text-[1.0625rem] sm:text-xl;
+  }
+  p {
+    @apply mb-4 leading-[1.6];
+  }
+  a:hover {
+    @apply opacity-85;
+  }
+  code {
+    @apply border border-[#cacaca] bg-[#e6e6e6] px-[5px] pt-0.5 pb-px text-[#0a0a0a];
+  }
+}
+
+/* Alternating sections whose edges are skewed by 2.5 degrees. */
+@layer components {
+  .section {
+    @apply relative z-1 p-8;
+  }
+  .section::before,
+  .section::after {
+    @apply absolute inset-x-0 -z-1 h-1/2 bg-inherit;
+    content: "";
+  }
+  .section::before {
+    top: 0;
+  }
+  .section::after {
+    bottom: 0;
+  }
+  .section-primary {
+    @apply bg-steak text-cream;
+  }
+  .section-primary::before {
+    transform: skewY(-2.5deg);
+    transform-origin: 0 0;
+  }
+  .section-primary::after {
+    transform: skewY(2.5deg);
+    transform-origin: 0 0;
+  }
+  .section-inverse {
+    @apply bg-cream text-steak;
+  }
+  .section-inverse::before {
+    transform: skewY(2.5deg);
+    transform-origin: 100% 0;
+  }
+  .section-inverse::after {
+    transform: skewY(-2.5deg);
+    transform-origin: 100%;
+  }
+  #how-it-works::before {
+    content: "the future is best viewed at ±2.5 degrees";
+  }
+}
+
+@keyframes appear {
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+}

@@ -15,3 +15,25 @@
 *Proof of Steak* is a real protocol that uses Proof of Stake and the TrueBit Classic protocol to create a curated registry. For the *Steak Network*, that registry is of a bunch of pictures of steaks.
 
 [Please read the whitepaper I put a lot of work into it](steak-network_whitepaper.pdf).
+
+## Website
+
+`website/` is prerendered with [Void](https://void.cloud) (Vite, React, Tailwind) and hosted on Matt's **personal** Cloudflare account.
+
+```bash
+cd website
+bun install
+bun run dev
+bun run typecheck
+bun run test # builds and previews the site, then runs the Playwright suite
+```
+
+Void shares its sign-in with [`cf`](https://developers.cloudflare.com/cf/). Bind this repo to the personal profile once per machine, then deploy:
+
+```bash
+./node_modules/.bin/cf auth create personal   # skip if `cf auth list` shows it
+(cd .. && website/node_modules/.bin/cf auth activate personal)
+bun run deploy
+```
+
+`token/` holds the 2017 contracts as deployed to mainnet.

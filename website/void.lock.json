@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "source": {
+    "account_id": "27865b6f10511e684fc55bc2b96d1141",
+    "name": "steak-network",
+    "routes": [
+      {
+        "pattern": "steak.network",
+        "custom_domain": true
+      },
+      {
+        "pattern": "www.steak.network",
+        "custom_domain": true
+      }
+    ]
+  },
+  "resolved": {
+    "account_id": "27865b6f10511e684fc55bc2b96d1141",
+    "name": "steak-network",
+    "routes": [
+      {
+        "pattern": "steak.network",
+        "custom_domain": true
+      },
+      {
+        "pattern": "www.steak.network",
+        "custom_domain": true
+      }
+    ],
+    "compatibility_date": "2026-03-24"
+  },
+  "text": "{\n  \"account_id\": \"27865b6f10511e684fc55bc2b96d1141\",\n  \"name\": \"steak-network\",\n  \"routes\": [\n    {\n      \"pattern\": \"steak.network\",\n      \"custom_domain\": true\n    },\n    {\n      \"pattern\": \"www.steak.network\",\n      \"custom_domain\": true\n    }\n  ],\n  \"compatibility_date\": \"2026-03-24\"\n}\n"
+}
